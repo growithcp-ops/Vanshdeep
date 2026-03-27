@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Crimson+Pro:ital,wght@0,200;0,300;0,400;1,200;1,300;1,400&family=Gilda+Display&family=Montserrat:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-obsidian: hsl(0 0% 4%);
+  --color-charcoal: hsl(240 2% 12%);
+  --color-gold: hsl(45 64% 52%);
+  --color-gold-light: hsl(45 64% 70%);
+  --color-ivory: hsl(40 33% 97%);
+  --color-warm-grey: hsl(0 0% 55%);
+
+  --color-background: var(--color-obsidian);
+  --color-foreground: hsl(0 0% 100%);
+  --color-border: hsl(240 2% 18%);
+  
+  --font-display: 'Gilda Display', serif;
+  --font-serif: 'Crimson Pro', serif;
+  --font-sans: 'Montserrat', sans-serif;
+
+  --animate-shimmer: shimmer 2.5s linear infinite;
+  --animate-slow-spin: spin 20s linear infinite;
+}
+
+:root {
+  --background: 0 0% 4%;
+  --foreground: 0 0% 100%;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased font-sans overflow-x-hidden;
+    /* Hide scrollbar for cleaner look */
+    scrollbar-width: none; 
+    -ms-overflow-style: none;
+  }
+  
+  body::-webkit-scrollbar { 
+    display: none; 
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight font-normal;
+  }
+}
+
+@layer utilities {
+  .text-gold-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-gold to-gold-light;
+  }
+
+  .glass-panel {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .clip-path-curved {
+    clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%);
+  }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}

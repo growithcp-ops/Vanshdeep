@@ -1,0 +1,36 @@
+packages:
+  "framer-motion": "For advanced, fluid, and staggered animations (essential for luxury feel)"
+  "@studio-freight/react-lenis": "For premium smooth scrolling physics"
+  "embla-carousel-react": "For highly performant swipeable carousels (awards, testimonials)"
+  "clsx": "Utility for conditionally joining class names"
+  "tailwind-merge": "Utility to merge tailwind classes safely"
+
+images:
+  - path: "artifacts/vanshdeep-landing/public/images/hero-bg.png"
+    description: "Ultra luxury modern real estate architectural exterior at twilight, warm interior lighting, dark cinematic atmosphere, photorealistic, premium"
+    aspect_ratio: "16:9"
+  - path: "artifacts/vanshdeep-landing/public/images/aura-exterior.png"
+    description: "Luxurious premium apartment complex exterior surrounded by lush green nature and trees, cinematic lighting, ultra-realistic"
+    aspect_ratio: "3:4"
+  - path: "artifacts/vanshdeep-landing/public/images/vision-interior.png"
+    description: "Ultra modern luxury studio apartment interior, fully furnished, sleek dark aesthetic with gold accents, photorealistic"
+    aspect_ratio: "3:4"
+  - path: "artifacts/vanshdeep-landing/public/images/leader-pradeep.png"
+    description: "Black and white professional corporate headshot of a distinguished indian man in his 50s wearing a luxury suit, dark background"
+    aspect_ratio: "1:1"
+  - path: "artifacts/vanshdeep-landing/public/images/leader-vansh.png"
+    description: "Black and white professional corporate headshot of a sharp young indian man in his 20s wearing a modern suit, dark background"
+    aspect_ratio: "1:1"
+  - path: "artifacts/vanshdeep-landing/public/images/vision-bg.png"
+    description: "Stunning architectural exterior of a luxury building, dark atmospheric lighting, subtle gold accents, epic scale"
+    aspect_ratio: "16:9"
+  - path: "artifacts/vanshdeep-landing/public/images/mission-bg.png"
+    description: "Modern luxury living space interior, warm atmospheric lighting, high-end finishes, dark cinematic tone"
+    aspect_ratio: "16:9"
+  - path: "artifacts/vanshdeep-landing/public/images/award-trophy.png"
+    description: "Minimalist elegant gold award trophy on dark background, 3d render, cinematic and prestigious"
+    aspect_ratio: "1:1"
+
+notes:
+  - This is a static marketing landing page, no backend API fetching required.
+  - Relying heavily on framer-motion for scroll-triggered luxury animations.
