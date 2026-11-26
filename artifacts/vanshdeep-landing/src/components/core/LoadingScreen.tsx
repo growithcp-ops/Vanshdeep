@@ -1,16 +1,20 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect, useState } from 'react';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 export function LoadingScreen({ onComplete }: { onComplete: () => void }) {
   const [isVisible, setIsVisible] = useState(true);
+  const isMobile = useIsMobile();
 
   useEffect(() => {
+    const displayDuration = isMobile ? 1200 : 2500;
+    const exitDuration = isMobile ? 500 : 1000;
     const timer = setTimeout(() => {
       setIsVisible(false);
-      setTimeout(onComplete, 1000); // Wait for exit animation
-    }, 2500);
+      setTimeout(onComplete, exitDuration); // Wait for exit animation
+    }, displayDuration);
     return () => clearTimeout(timer);
-  }, [onComplete]);
+  }, [isMobile, onComplete]);
 
   return (
     <AnimatePresence>
@@ -26,11 +30,11 @@ export function LoadingScreen({ onComplete }: { onComplete: () => void }) {
             transition={{ duration: 1.5, ease: "easeOut" }}
             className="flex flex-col items-center"
           >
-            <h1 className="text-5xl md:text-7xl font-display text-gold tracking-[0.2em] mb-8">
-              VANSHDEEP
+            <h1 className="text-4xl md:text-7xl font-display text-gold tracking-[0.16em] md:tracking-[0.2em] mb-6 md:mb-8 text-center">
+              ECITYPROPERTYS
             </h1>
             
-            <div className="w-64 h-[1px] bg-white/10 relative overflow-hidden">
+            <div className="w-48 md:w-64 h-[1px] bg-white/10 relative overflow-hidden">
               <motion.div 
                 className="absolute top-0 left-0 bottom-0 w-full bg-gold origin-left"
                 initial={{ scaleX: 0 }}
@@ -43,7 +47,7 @@ export function LoadingScreen({ onComplete }: { onComplete: () => void }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5, duration: 1 }}
-              className="mt-6 font-sans text-xs tracking-[0.3em] text-warm-grey uppercase"
+              className="mt-5 md:mt-6 font-sans text-[10px] md:text-xs tracking-[0.24em] md:tracking-[0.3em] text-warm-grey uppercase"
             >
               Curating Luxury
             </motion.p>

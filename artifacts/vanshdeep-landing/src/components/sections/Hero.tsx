@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, type Variants } from "framer-motion";
 import { LuxuryButton } from "@/components/ui/LuxuryButton";
 import { ArrowDown } from "lucide-react";
 import { useRef } from "react";
@@ -13,7 +13,7 @@ export function Hero() {
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "40%"]);
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
-  const container = {
+  const container: Variants = {
     hidden: { opacity: 0 },
     show: {
       opacity: 1,
@@ -21,13 +21,13 @@ export function Hero() {
     }
   };
 
-  const item = {
+  const item: Variants = {
     hidden: { opacity: 0, y: 30 },
-    show: { opacity: 1, y: 0, transition: { duration: 1.2, ease: [0.16, 1, 0.3, 1] } }
+    show: { opacity: 1, y: 0, transition: { duration: 1.2, ease: [0.16, 1, 0.3, 1] as const } }
   };
 
   return (
-    <section ref={ref} id="home" className="relative h-screen min-h-[800px] flex items-center overflow-hidden">
+    <section ref={ref} id="home" className="relative flex min-h-[100svh] items-center overflow-hidden pt-28 pb-24 sm:pt-32 sm:pb-28 lg:h-screen lg:min-h-[800px] lg:py-0">
       {/* Background Image with Ken Burns effect and Parallax */}
       <motion.div 
         style={{ y }}
@@ -52,7 +52,7 @@ export function Hero() {
         className="hidden lg:block absolute left-12 top-1/4 bottom-1/4 w-[1px] bg-gradient-to-b from-transparent via-gold to-transparent z-20 origin-top opacity-50"
       />
 
-      <div className="max-w-7xl mx-auto px-6 w-full relative z-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 w-full relative z-20">
         <motion.div
           variants={container}
           initial="hidden"
@@ -60,25 +60,29 @@ export function Hero() {
           style={{ opacity }}
           className="max-w-4xl"
         >
-          <motion.div variants={item} className="flex items-center gap-4 mb-6">
-            <div className="h-[1px] w-12 bg-gold" />
-            <span className="font-sans text-[10px] md:text-xs text-gold uppercase tracking-[0.4em]">
-              Since 2013 | Jaipur's Premier Developer
+          <motion.div variants={item} className="mb-5 flex flex-wrap items-center gap-3 sm:gap-4">
+            <div className="h-[1px] w-10 sm:w-12 bg-gold" />
+            <span className="font-sans text-[9px] sm:text-xs text-gold uppercase tracking-[0.28em] sm:tracking-[0.4em]">
+              ECITYPROPERTYS | Premium Real Estate Solutions
             </span>
           </motion.div>
 
-          <motion.h1 variants={item} className="text-5xl md:text-7xl lg:text-[100px] leading-[1.05] text-white font-display mb-8 text-balance">
-            A way of life <br />
-            <span className="text-gold-gradient italic font-serif pr-4">built to last.</span>
+          <motion.h1 variants={item} className="mb-6 text-[clamp(3rem,14vw,6.25rem)] leading-[0.98] text-white font-display text-balance sm:mb-8">
+            Find it. Love it. <br />
+            <span className="text-gold-gradient italic font-serif pr-2 sm:pr-4">Own it.</span>
           </motion.h1>
 
-          <motion.p variants={item} className="text-xl md:text-2xl text-white/80 font-serif font-light mb-12 max-w-xl leading-relaxed">
-            Where architectural excellence meets generational trust, creating homes that define modern luxury.
+          <motion.p variants={item} className="mb-10 max-w-xl font-serif text-lg leading-relaxed text-white/80 sm:text-xl md:text-2xl md:mb-12">
+            Buying and selling residential & commercial properties with absolute trust and transparency.
           </motion.p>
 
-          <motion.div variants={item} className="flex flex-col sm:flex-row gap-6">
-            <LuxuryButton variant="primary">Explore Luxury Living</LuxuryButton>
-            <LuxuryButton variant="ghost">Schedule Private Tour</LuxuryButton>
+          <motion.div variants={item} className="flex flex-col gap-4 sm:flex-row sm:gap-6">
+            <a href="#projects" className="w-full sm:w-auto">
+              <LuxuryButton variant="primary" className="w-full">Explore Services</LuxuryButton>
+            </a>
+            <a href="https://wa.me/918495920048" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+              <LuxuryButton variant="ghost" className="w-full">WhatsApp Consultant</LuxuryButton>
+            </a>
           </motion.div>
         </motion.div>
       </div>
@@ -87,7 +91,7 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 4, duration: 1 }}
-        className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 z-20 cursor-hover-target"
+        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 z-20 cursor-hover-target sm:flex lg:bottom-12 lg:gap-4"
       >
         <span className="font-sans text-[9px] uppercase tracking-[0.3em] text-white/50">Discover More</span>
         <motion.div 
